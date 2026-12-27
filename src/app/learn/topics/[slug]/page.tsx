@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { ArticleFontSizeControl } from "@/components/ArticleFontSizeControl";
 import { ArticleJsonLd } from "@/components/ArticleJsonLd";
 import { ResourceBreadcrumbs } from "@/components/ResourceBreadcrumbs";
 import { ContentDisclaimer } from "@/components/ContentDisclaimer";
@@ -144,9 +145,19 @@ export default async function TopicDetailPage({ params }: Props) {
         <TopicToc items={toc} />
         <div className="min-w-0 flex-1">
           {entry.download ? (
-            <TopicDownloadCard download={entry.download} />
+            <>
+              {/* 文字サイズの位置をほかの記事とそろえるため、枠より上に出す */}
+              <div className="max-w-[720px]">
+                <ArticleFontSizeControl />
+              </div>
+              <TopicDownloadCard download={entry.download} />
+            </>
           ) : null}
-          <MarkdownArticle markdown={linkedMain} narrowProse />
+          <MarkdownArticle
+            markdown={linkedMain}
+            narrowProse
+            hideFontSizeControl={Boolean(entry.download)}
+          />
           {entry.download ? (
             <TopicDownloadCard download={entry.download} />
           ) : null}
