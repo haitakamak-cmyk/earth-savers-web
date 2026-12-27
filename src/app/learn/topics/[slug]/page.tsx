@@ -6,6 +6,7 @@ import { ArticleJsonLd } from "@/components/ArticleJsonLd";
 import { ResourceBreadcrumbs } from "@/components/ResourceBreadcrumbs";
 import { ContentDisclaimer } from "@/components/ContentDisclaimer";
 import { MarkdownArticle } from "@/components/MarkdownArticle";
+import { TopicDownloadCard } from "@/components/TopicDownloadCard";
 import { TopicToc } from "@/components/TopicToc";
 import { getGlossaryBySlug } from "@/lib/glossary";
 import { extractMarkdownCitations } from "@/lib/markdown-citations";
@@ -142,7 +143,13 @@ export default async function TopicDetailPage({ params }: Props) {
       >
         <TopicToc items={toc} />
         <div className="min-w-0 flex-1">
+          {entry.download ? (
+            <TopicDownloadCard download={entry.download} />
+          ) : null}
           <MarkdownArticle markdown={linkedMain} narrowProse />
+          {entry.download ? (
+            <TopicDownloadCard download={entry.download} />
+          ) : null}
 
           <nav
             aria-label="ほかの解説記事へ移動する"
