@@ -19,6 +19,14 @@ export type TopicEntry = {
   requiresLegalCaveat?: boolean;
   /** 記事をサマリーとし、くわしい資料を PDF で配布する場合に指定（本文の前後に枠を出す） */
   download?: TopicDownload;
+  /** SNS などで共有されたときに出す画像（1200×630）。未指定なら画像なし */
+  ogImage?: TopicOgImage;
+};
+
+export type TopicOgImage = {
+  /** `public/` 配下のパス */
+  src: string;
+  alt: string;
 };
 
 export type TopicDownload = {
@@ -251,6 +259,10 @@ export const TOPICS: TopicEntry[] = [
       description:
         "図を使った解説、事故21事例の一覧、手続きの説明、すべての出典を載せています。勉強会や話し合いの資料としてお使いください。",
       fileInfo: "PDF・25ページ・約1.9MB",
+    },
+    ogImage: {
+      src: "/images/topics/wind-power-community-risks/og.jpg",
+      alt: "風力発電と地域。開発を進める前に知っておきたい7つのリスク。水、土砂、音、鳥、景色、事故、撤去費。",
     },
   },
   {

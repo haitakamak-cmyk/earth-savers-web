@@ -46,6 +46,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = entry.shortDescription;
   // 連載は各話で `title` が同じため、話を識別する subtitle を先頭に置く
   const documentTitle = topicDocumentTitle(entry);
+  const ogImages = entry.ogImage && [
+    {
+      url: `${SITE_URL}${entry.ogImage.src}`,
+      width: 1200,
+      height: 630,
+      alt: entry.ogImage.alt,
+    },
+  ];
   return {
     title: `${documentTitle} | 解説記事`,
     description,
@@ -59,7 +67,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "article",
       publishedTime: entry.publishedAt,
       modifiedTime: entry.updatedAt,
+      ...(ogImages && { images: ogImages }),
     },
+    ...(ogImages && {
+      twitter: { card: "summary_large_image", images: ogImages },
+    }),
     robots: SITE_ALLOW_SEARCH_INDEXING
       ? undefined
       : { index: false, follow: false },
