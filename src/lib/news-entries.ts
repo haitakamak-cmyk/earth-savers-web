@@ -17,6 +17,14 @@ export type NewsEntry = {
 
 export const newsEntries: NewsEntry[] = [
   {
+    id: "wind-power-community-risks-2026-12",
+    date: "2026-12-28",
+    category: "活動報告",
+    title: "「風力発電と地域」サマリーと資料PDFを公開しました",
+    href: "/learn/topics/wind-power-community-risks",
+    lead: "地域で話し合う前に知っておきたい7つのリスクと、確かめたいことをまとめました。くわしい資料もダウンロードできます。",
+  },
+  {
     id: "toyama-kansui-park-benten-2026-09",
     date: "2026-09-14",
     category: "活動報告",
