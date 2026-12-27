@@ -17,6 +17,17 @@ export type TopicEntry = {
   /** 記事の形式軸。未指定は "explainer"（解説記事）扱い。 */
   format?: "explainer" | "field-report";
   requiresLegalCaveat?: boolean;
+  /** 記事をサマリーとし、くわしい資料を PDF で配布する場合に指定（本文の前後に枠を出す） */
+  download?: TopicDownload;
+};
+
+export type TopicDownload = {
+  /** `public/` 配下のパス */
+  href: string;
+  title: string;
+  description: string;
+  /** 例: 「PDF・25ページ・約1.9MB」 */
+  fileInfo: string;
 };
 
 /** `/learn/topics` で1枚のカードにまとめる連載（各話は従来どおり別URL） */
@@ -218,6 +229,29 @@ export const TOPICS: TopicEntry[] = [
     category: "energy",
     format: "explainer",
     requiresLegalCaveat: true,
+  },
+  {
+    slug: "wind-power-community-risks",
+    title: "風力発電と地域——開発を進める前に知っておきたい7つのリスク",
+    shortDescription:
+      "水、土砂、音、鳥、景色、事故、撤去費。陸上の大型風力発電について、地域で話し合う前に知っておきたい7つのリスクと、確かめたいことをまとめました。図解や事故事例、手続きを載せたくわしい資料（PDF・25ページ）もダウンロードできます。",
+    publishedAt: "2026-12-28",
+    updatedAt: "2026-12-28",
+    contentPath: "src/content/topics/wind-power-community-risks.md",
+    relatedGlossarySlugs: [
+      "amended-renewable-energy-act",
+      "eia-first-second-class",
+      "post-project-monitoring-eia",
+    ],
+    category: "energy",
+    format: "explainer",
+    download: {
+      href: "/documents/wind-power-and-community-2026-12.pdf",
+      title: "くわしい資料「風力発電と地域」",
+      description:
+        "図を使った解説、事故21事例の一覧、手続きの説明、すべての出典を載せています。勉強会や話し合いの資料としてお使いください。",
+      fileInfo: "PDF・25ページ・約1.9MB",
+    },
   },
   {
     slug: "wind-birds-collision",
